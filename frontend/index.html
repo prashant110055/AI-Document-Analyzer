@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DocuMind | AI Document Analyzer</title>
+
+    <!-- Bootstrap -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="bi bi-file-earmark-pdf-fill"></i>
+            </div>
+            <span>DocuMind</span>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="sidebar-label">WORKSPACE</p>
+
+            <a href="#" class="nav-link active" data-section="dashboard">
+                <i class="bi bi-grid"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#" class="nav-link" data-section="documents">
+                <i class="bi bi-folder2-open"></i>
+                <span>My Documents</span>
+            </a>
+
+            <a href="#" class="nav-link" data-section="upload">
+                <i class="bi bi-cloud-arrow-up"></i>
+                <span>Upload Document</span>
+            </a>
+        </div>
+
+        <div class="sidebar-section">
+            <p class="sidebar-label">AI TOOLS</p>
+
+            <a href="#" class="nav-link" data-section="chat">
+                <i class="bi bi-chat-square-text"></i>
+                <span>Ask AI</span>
+            </a>
+
+            <a href="#" class="nav-link" data-section="summary">
+                <i class="bi bi-journal-text"></i>
+                <span>Summarization</span>
+            </a>
+
+            <a href="#" class="nav-link" data-section="keypoints">
+                <i class="bi bi-lightbulb"></i>
+                <span>Key Points</span>
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="profile">
+                <div class="profile-avatar">AI</div>
+                <div>
+                    <strong>Document Workspace</strong>
+                    <small>Personal Dashboard</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle sidebar">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div>
+                    <h5 id="pageTitle">Dashboard</h5>
+                    <p>AI-powered document intelligence</p>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="status-indicator">
+                    <span></span>
+                    AI System
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD SECTION -->
+        <section class="page-section active" id="dashboard">
+
+            <div class="welcome-section">
+                <div>
+                    <span class="eyebrow">YOUR WORKSPACE</span>
+                    <h1>Welcome to <span>DocuMind.</span></h1>
+                    <p>
+                        Upload, analyze, summarize and interact
+                        with your documents using AI.
+                    </p>
+                </div>
+
+                <button class="primary-button"
+                    data-navigate="upload">
+                    <i class="bi bi-plus-lg"></i>
+                    New Document
+                </button>
+            </div>
+
+
+            <!-- STATISTICS -->
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="bi bi-files"></i>
+                    </div>
+                    <div>
+                        <p>Total Documents</p>
+                        <h3 id="totalDocuments">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="bi bi-file-text"></i>
+                    </div>
+                    <div>
+                        <p>Pages Processed</p>
+                        <h3 id="totalPages">0</h3>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="bi bi-stars"></i>
+                    </div>
+                    <div>
+                        <p>AI Features</p>
+                        <h3>3</h3>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- UPLOAD AREA -->
+            <div class="section-heading">
+                <div>
+                    <h2>Get started</h2>
+                    <p>Upload a PDF and let AI do the analysis.</p>
+                </div>
+            </div>
+
+            <div class="upload-card" id="dashboardUploadArea">
+
+                <div class="upload-icon">
+                    <i class="bi bi-cloud-arrow-up"></i>
+                </div>
+
+                <h3>Upload your document</h3>
+
+                <p>
+                    Select a PDF document to extract and analyze
+                    its contents.
+                </p>
+
+                <button class="primary-button"
+                    data-navigate="upload">
+                    Upload PDF
+                </button>
+
+            </div>
+
+
+            <!-- RECENT DOCUMENTS -->
+            <div class="section-heading">
+                <div>
+                    <h2>Recent documents</h2>
+                    <p>Your recently uploaded documents.</p>
+                </div>
+
+                <button class="text-button"
+                    data-navigate="documents">
+                    View all
+                    <i class="bi bi-arrow-right"></i>
+                </button>
+            </div>
+
+            <div id="recentDocuments" class="document-grid">
+                <div class="empty-state">
+                    <i class="bi bi-folder2-open"></i>
+                    <p>No documents loaded yet.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- DOCUMENTS SECTION -->
+        <section class="page-section" id="documents">
+
+            <div class="page-intro">
+                <h1>My Documents</h1>
+                <p>Manage and access your uploaded PDF files.</p>
+            </div>
+
+            <div id="allDocuments" class="document-grid">
+                <div class="empty-state">
+                    <i class="bi bi-folder2-open"></i>
+                    <p>No documents available.</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- UPLOAD SECTION -->
+        <section class="page-section" id="upload">
+
+            <div class="page-intro">
+                <h1>Upload Document</h1>
+                <p>Upload a PDF to begin AI-powered analysis.</p>
+            </div>
+
+            <div class="upload-panel">
+
+                <div class="drop-zone" id="dropZone">
+
+                    <input
+                        type="file"
+                        id="pdfInput"
+                        accept=".pdf,application/pdf"
+                        hidden
+                    >
+
+                    <div class="upload-icon">
+                        <i class="bi bi-file-earmark-arrow-up"></i>
+                    </div>
+
+                    <h3>Drag and drop your PDF here</h3>
+
+                    <p>or browse files from your computer</p>
+
+                    <button class="secondary-button" id="browseButton">
+                        Browse Files
+                    </button>
+
+                    <small>PDF files only</small>
+
+                    <div id="selectedFile" class="selected-file"></div>
+
+                </div>
+
+                <div class="upload-actions">
+                    <button class="primary-button" id="uploadButton"
+                     >
+                        <i class="bi bi-cloud-upload"></i>
+                        Upload and Analyze
+                    </button>
+                </div>
+
+                <div id="uploadStatus" class="status-message"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CHAT SECTION -->
+        <section class="page-section" id="chat">
+
+            <div class="page-intro">
+                <h1>Ask AI</h1>
+                <p>Ask questions and receive answers grounded in your PDF.</p>
+            </div>
+
+            <div class="tool-panel">
+
+                <label for="chatDocument">Select document</label>
+
+                <select id="chatDocument" class="form-select">
+                    <option value="">Choose a document</option>
+                </select>
+
+                <div class="chat-window" id="chatWindow">
+
+                    <div class="chat-welcome">
+                        <i class="bi bi-robot"></i>
+                        <h3>Ask your document anything.</h3>
+                        <p>
+                            Select a document and enter a question
+                            to get started.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="chat-input-area">
+
+                    <textarea
+                        id="questionInput"
+                        class="form-control"
+                        placeholder="Ask something about your document..."
+                        rows="2"
+                    ></textarea>
+
+                    <button class="primary-button" id="askButton">
+                        <i class="bi bi-send"></i>
+                        Ask
+                    </button>
+
+                </div>
+
+                <div id="chatStatus" class="status-message"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUMMARY SECTION -->
+        <section class="page-section" id="summary">
+
+            <div class="page-intro">
+                <h1>Document Summarization</h1>
+                <p>Generate structured summaries using AI.</p>
+            </div>
+
+            <div class="tool-panel">
+
+                <label for="summaryDocument">Select document</label>
+
+                <select id="summaryDocument" class="form-select">
+                    <option value="">Choose a document</option>
+                </select>
+
+                <button class="primary-button tool-action"
+                    id="summaryButton">
+                    <i class="bi bi-stars"></i>
+                    Generate Summary
+                </button>
+
+                <div id="summaryStatus" class="status-message"></div>
+
+                <div id="summaryResult" class="result-panel">
+                    <div class="empty-state">
+                        <i class="bi bi-journal-text"></i>
+                        <p>Your generated summary will appear here.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- KEYPOINTS SECTION -->
+        <section class="page-section" id="keypoints">
+
+            <div class="page-intro">
+                <h1>Key Point Extraction</h1>
+                <p>Discover important ideas, keywords and findings.</p>
+            </div>
+
+            <div class="tool-panel">
+
+                <label for="keypointsDocument">Select document</label>
+
+                <select id="keypointsDocument" class="form-select">
+                    <option value="">Choose a document</option>
+                </select>
+
+                <button class="primary-button tool-action"
+                    id="keypointsButton">
+                    <i class="bi bi-lightbulb"></i>
+                    Extract Key Points
+                </button>
+
+                <div id="keypointsStatus" class="status-message"></div>
+
+                <div id="keypointsResult" class="result-panel">
+                    <div class="empty-state">
+                        <i class="bi bi-lightbulb"></i>
+                        <p>Your extracted key points will appear here.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            <p>DocuMind — AI-Powered Document Analyzer</p>
+            <span>Powered by Flask, NLP, FAISS and Groq</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Custom JS -->
+<script src="js/app.js"></script>
+
+</body>
+</html>

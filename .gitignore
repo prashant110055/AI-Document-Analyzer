@@ -1,0 +1,27 @@
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Uploaded documents
+uploads/*
+!uploads/.gitkeep
+
+# FAISS vector storage
+vector_storage/*
+!vector_storage/.gitkeep
+
+# Generated files
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
